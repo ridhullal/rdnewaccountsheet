@@ -1,0 +1,307 @@
+/* App Layout */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.primary-btn {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.primary-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background-color: white;
+  color: var(--danger-color);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.5rem;
+}
+
+.secondary-btn:hover {
+  background-color: #fef2f2;
+  border-color: var(--danger-color);
+}
+
+/* Data Entry Form */
+.data-entry-form {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+}
+
+.data-entry-form h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+input,
+textarea {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.add-btn {
+  background-color: var(--text-main);
+  color: white;
+  padding: 0.75rem 2rem;
+  width: 100%;
+}
+
+.add-btn:hover {
+  background-color: black;
+}
+
+/* Display Table */
+.display-table-container {
+  background: white;
+  padding: 1rem;
+  /* Padding for screen view */
+}
+
+.table-header {
+  display: flex;
+  border: 1px solid black;
+  border-bottom: none;
+}
+
+.sl-col {
+  width: 50px;
+  border-right: 1px solid black;
+  padding: 5px;
+  font-weight: bold;
+  display: flex;
+  align-items: flex-end;
+  /* Align bottom */
+  justify-content: center;
+}
+
+.title-col {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  padding: 5px;
+  font-size: 1.1rem;
+}
+
+.rd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  /* Compact for print */
+}
+
+.rd-table th,
+.rd-table td {
+  border: 1px solid black;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rd-table th {
+  background-color: white;
+  /* No background for print */
+  font-weight: bold;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Column Widths based on screenshot */
+.rd-table th:nth-child(1) {
+  width: 50px;
+}
+
+/* SL No */
+.rd-table th:nth-child(2) {
+  width: 25%;
+}
+
+/* Name & Address */
+.rd-table th:nth-child(3) {
+  width: 100px;
+}
+
+/* Date */
+.rd-table th:nth-child(4) {
+  width: 120px;
+}
+
+/* RD No */
+.rd-table th:nth-child(5) {
+  width: 80px;
+}
+
+/* Amount */
+.rd-table th:nth-child(6) {
+  width: 120px;
+}
+
+/* Card No */
+/* Signature and Remarks take remaining space */
+
+.sl-cell {
+  text-align: center !important;
+  vertical-align: top;
+  font-weight: bold;
+  position: relative;
+  /* For absolute positioning of delete button */
+}
+
+.account-row:hover .sl-number {
+  display: none;
+  /* Hide number on hover */
+}
+
+.account-row:hover .delete-btn-overlay {
+  display: block;
+  /* Show delete button on hover */
+}
+
+.delete-btn-overlay {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.delete-btn-overlay:hover {
+  background: #dc2626;
+}
+
+.name-bold {
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 1.1em;
+}
+
+.address-text {
+  white-space: pre-line;
+  /* Preserves newlines */
+  line-height: 1.3;
+}
+
+.delete-btn {
+  background: none;
+  color: #ef4444;
+  font-size: 1.5rem;
+  padding: 0 0.5rem;
+  opacity: 0.5;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+  background: #fef2f2;
+}
+
+footer {
+  text-align: center;
+  margin-top: 3rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Print Overrides */
+@media print {
+  .display-table-container {
+    padding: 0;
+  }
+
+  .rd-table {
+    font-size: 11pt;
+    /* Optimal for reading */
+  }
+
+  .rd-table th,
+  .rd-table td {
+    padding: 4px 8px;
+  }
+
+  /* Hide action column */
+  .action-col {
+    display: none;
+  }
+}
